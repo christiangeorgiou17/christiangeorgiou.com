@@ -687,6 +687,10 @@ section h2 {
     gap: 2rem;
 }    
 
+.project-card:first-child {
+    grid-column: 1 / -1;
+}
+
 .project-card {
     background-color: var(--bg-primary);
     border: 1px solid var(--border-colour);
