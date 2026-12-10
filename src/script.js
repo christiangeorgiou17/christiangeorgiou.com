@@ -11,14 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="bar"></span>
             <span class="bar"></span>
         </button>
-        <div class="nav-links">
-            <a href="/#about">About</a>
-            <a href="/#services">Services</a>
-            <a href="/#education">Education</a>
-            <a href="/#projects">Projects</a>
-            <a href="/#contact" class="nav-btn">Contact Me</a>
-        </div>
     </nav>
+    <div class="nav-links">
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#education">Education</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#contact" class="nav-btn">Contact Me</a>
+    </div>
     `;
 
     const header = document.getElementById("navbar");
