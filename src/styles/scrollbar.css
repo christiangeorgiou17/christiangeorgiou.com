@@ -35,3 +35,24 @@
 .scroll-container::-webkit-scrollbar-thumb:hover {
   background: var(--accent-hover);                        
 }
+
+
+
+.scroll-container-transparent {
+  scrollbar-width: auto;
+  scrollbar-color: var(--accent) transparent;
+  overflow-y: auto;
+}
+
+.scroll-container-transparent::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-container-transparent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-container-transparent::-webkit-scrollbar-thumb {
+    background: var(--border-colour);
+    border-radius: 999px;
+}

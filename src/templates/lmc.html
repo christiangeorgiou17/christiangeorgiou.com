@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Man Computer | Christian Georgiou</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon.ico" sizes="32x32">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/styles/sub-page.css">
+    <link rel="stylesheet" href="/styles/desmos.css">
+    <link rel="stylesheet" href="/styles/scrollbar.css">
+    <link rel="stylesheet" href="/styles/lmc.css">
+    <script src="/script.js" defer></script>
+    <script src="/scripts/lmc.js" defer></script>
+</head>
+<body class="subpage-body">
+    
+    <header id="navbar"></header>
+
+    <main class="subpage-main lmc-main">
+        <header class="subpage-header">
+            <a href="/index.html#projects" class="back-link">&larr; Back to Hub</a>
+            <h1>Little Man Computer Emulator</h1>
+            <p>An interactive assembly emulator for exploring CPU instruction cycles, memory, and low-level programming through a simplified processor.</p>
+            <div class="lmc-header-actions">
+                <a class="lmc-primary-action" href="https://littlemancomputer.christiangeorgiou.com" target="_blank" rel="noopener noreferrer">Open the Emulator</a>
+                <a class="lmc-secondary-action" href="https://github.com/christiangeorgiou17/Little-Man-Computer" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                <a class="lmc-secondary-action" href="https://lnkd.in/p/eUAeNk8A" target="_blank" rel="noopener noreferrer">View LinkedIn Post</a>
+            </div>
+        </header>
+
+        <section class="lmc-section lmc-summary" aria-labelledby="summary-heading">
+            <div class="lmc-section-heading">
+                <p class="lmc-eyebrow">Overview</p>
+                <h2 id="summary-heading">Making machine-level concepts tangible</h2>
+            </div>
+            <div class="lmc-summary-grid">
+                <p>
+                    The Little Man Computer is a simplified model of a computer that introduces core concepts from computer architecture, including registers, memory, the program counter, and the fetch-decode-execute cycle. My emulator lets users write LMC assembly, assemble it into machine code, and execute it one instruction at a time.
+                </p>
+                <p>
+                    The project is designed as a practical learning tool rather than just a code interpreter. Its interface makes each stage of processing visible, helping users understand how human-readable instructions are translated and how the processor changes memory and register values during execution.
+                </p>
+            </div>
+        </section>
+
+        <section class="lmc-section lmc-preview-section" aria-labelledby="preview-heading">
+            <div class="lmc-preview-copy">
+                <p class="lmc-eyebrow">Try it live</p>
+                <h2 id="preview-heading">Explore the emulator</h2>
+                <p>The emulator is hosted separately to keep the project page lightweight and provide a focused full-screen workspace.</p>
+                <a class="lmc-text-link" href="https://littlemancomputer.christiangeorgiou.com" target="_blank" rel="noopener noreferrer">Launch Little Man Computer &rarr;</a>
+            </div>
+            <div class="lmc-preview-window" aria-label="Little Man Computer emulator preview">
+                <div class="lmc-preview-bar">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="lmc-preview-content">
+                    <div class="lmc-preview-code">
+                        <span>01 &nbsp; INP</span>
+                        <span>02 &nbsp; STA NUM</span>
+                        <span>03 &nbsp; INP</span>
+                        <span>04 &nbsp; ADD NUM</span>
+                        <span>05 &nbsp; OUT</span>
+                        <span>06 &nbsp; HLT</span>
+                    </div>
+                    <div class="lmc-preview-registers">
+                        <span><small>PC</small> 05</span>
+                        <span><small>ACC</small> 12</span>
+                        <span><small>OUT</small> 12</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lmc-section" aria-labelledby="architecture-heading">
+            <div class="lmc-section-heading">
+                <p class="lmc-eyebrow">Implementation</p>
+                <h2 id="architecture-heading">How it works</h2>
+            </div>
+            <div class="lmc-pipeline">
+                <article>
+                    <span>1</span>
+                    <h3>Lexer</h3>
+                    <p>Reads the source string and separates it into a structured list of tokens.</p>
+                </article>
+                <div class="lmc-pipeline-arrow" aria-hidden="true">&rarr;</div>
+                <article>
+                    <span>2</span>
+                    <h3>Instruction Generator</h3>
+                    <p>Combines tokens into branch, operator, system, and assignment instructions.</p>
+                </article>
+                <div class="lmc-pipeline-arrow" aria-hidden="true">&rarr;</div>
+                <article>
+                    <span>3</span>
+                    <h3>Assembler</h3>
+                    <p>Resolves labels and stores each instruction as a denary machine-code value in memory.</p>
+                </article>
+                <div class="lmc-pipeline-arrow" aria-hidden="true">&rarr;</div>
+                <article>
+                    <span>4</span>
+                    <h3>Processor</h3>
+                    <p>Executes memory values sequentially using the program counter and processor state.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="lmc-section" aria-labelledby="instructions-heading">
+            <div class="lmc-section-heading">
+                <p class="lmc-eyebrow">Instruction set</p>
+                <h2 id="instructions-heading">Supported commands</h2>
+            </div>
+            <div class="lmc-instruction-list">
+                <div><code>ADD 1xx</code><span>Add from memory</span></div>
+                <div><code>SUB 2xx</code><span>Subtract from memory</span></div>
+                <div><code>STA 3xx</code><span>Store accumulator</span></div>
+                <div><code>LDA 5xx</code><span>Load accumulator</span></div>
+                <div><code>BRA 6xx</code><span>Branch always</span></div>
+                <div><code>BRZ 7xx</code><span>Branch if zero</span></div>
+                <div><code>BRP 8xx</code><span>Branch if positive or zero</span></div>
+                <div><code>INP 901</code><span>Read input</span></div>
+                <div><code>OUT 902</code><span>Write output</span></div>
+                <div><code>HLT 000</code><span>End execution</span></div>
+            </div>
+        </section>
+
+        <section class="lmc-section" aria-labelledby="examples-heading">
+            <div class="lmc-section-heading">
+                <p class="lmc-eyebrow">Learning examples</p>
+                <h2 id="examples-heading">Example programs</h2>
+                <p>These example programs demonstrate key concepts in assembly programming and Little Man Computer execution.</p>
+            </div>
+            <div class="lmc-example-grid">
+                <article class="lmc-example-card">
+                    <div class="lmc-example-placeholder">
+                        <code id="example-one-code" class="lmc-example-code" aria-label="Little Man Computer largest number program">
+                            <span class="lmc-code-row"><b>00</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>01</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA NUM1</span></span>
+                            <span class="lmc-code-row"><b>02</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>03</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA NUM2</span></span>
+                            <span class="lmc-code-row"><b>04</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">SUB NUM1</span></span>
+                            <span class="lmc-code-row"><b>05</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">BRP N2B</span></span>
+                            <span class="lmc-code-row"><b>06</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">LDA NUM1</span></span>
+                            <span class="lmc-code-row"><b>07</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">OUT</span></span>
+                            <span class="lmc-code-row"><b>08</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">HLT</span></span>
+                            <span class="lmc-code-row"><b>09</b><span class="lmc-code-label">N2B</span><span class="lmc-code-instruction">LDA NUM2</span></span>
+                            <span class="lmc-code-row"><b>10</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">OUT</span></span>
+                            <span class="lmc-code-row"><b>11</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">HLT</span></span>
+                        </code>
+                    </div>
+                    <div class="lmc-example-content">
+                        <p class="lmc-example-type">Example 01</p>
+                        <h3>Find the Largest Number</h3>
+                        <p>Reads two inputs and compares them, then outputs the larger value.</p>
+                        <button type="button" class="lmc-copy-button" data-copy-target="example-one-code" aria-live="polite">Copy code</button>
+                    </div>
+                </article>
+                <article class="lmc-example-card">
+                    <div class="lmc-example-placeholder">
+                        <code id="example-two-code" class="lmc-example-code" aria-label="Little Man Computer add two numbers program">
+                            <span class="lmc-code-row"><b>00</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>01</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA NUM</span></span>
+                            <span class="lmc-code-row"><b>02</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>03</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">ADD NUM</span></span>
+                            <span class="lmc-code-row"><b>04</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">OUT</span></span>
+                            <span class="lmc-code-row"><b>05</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">HLT</span></span>
+                            <span class="lmc-code-row"><b>06</b><span class="lmc-code-label">NUM</span><span class="lmc-code-instruction">DAT</span></span>
+                        </code>
+                    </div>
+                    <div class="lmc-example-content">
+                        <p class="lmc-example-type">Example 02</p>
+                        <h3>Add Two Numbers</h3>
+                        <p>Stores one input in memory, adds it to another input, and outputs the result.</p>
+                        <button type="button" class="lmc-copy-button" data-copy-target="example-two-code" aria-live="polite">Copy code</button>
+                    </div>
+                </article>
+                <article class="lmc-example-card">
+                    <div class="lmc-example-placeholder scroll-container-transparent">
+                        <code id="example-three-code" class="lmc-example-code" aria-label="Little Man Computer multiply two numbers program">
+                            <span class="lmc-code-row"><b>00</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>01</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA COUNT</span></span>
+                            <span class="lmc-code-row"><b>02</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">INP</span></span>
+                            <span class="lmc-code-row"><b>03</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA MULT</span></span>
+                            <span class="lmc-code-row"><b>04</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">LDA ZERO</span></span>
+                            <span class="lmc-code-row"><b>05</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA PROD</span></span>
+                            <span class="lmc-code-row"><b>06</b><span class="lmc-code-label">LOOP</span><span class="lmc-code-instruction">LDA COUNT</span></span>
+                            <span class="lmc-code-row"><b>07</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">BRZ END</span></span>
+                            <span class="lmc-code-row"><b>08</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">LDA PROD</span></span>
+                            <span class="lmc-code-row"><b>09</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">ADD MULT</span></span>
+                            <span class="lmc-code-row"><b>10</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA PROD</span></span>
+                            <span class="lmc-code-row"><b>11</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">LDA COUNT</span></span>
+                            <span class="lmc-code-row"><b>12</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">SUB ONE</span></span>
+                            <span class="lmc-code-row"><b>13</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">STA COUNT</span></span>
+                            <span class="lmc-code-row"><b>14</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">BRA LOOP</span></span>
+                            <span class="lmc-code-row"><b>15</b><span class="lmc-code-label">END</span><span class="lmc-code-instruction">LDA PROD</span></span>
+                            <span class="lmc-code-row"><b>16</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">OUT</span></span>
+                            <span class="lmc-code-row"><b>17</b><span class="lmc-code-label"></span><span class="lmc-code-instruction">HLT</span></span>
+                            <span class="lmc-code-row"><b>18</b><span class="lmc-code-label">COUNT</span><span class="lmc-code-instruction">DAT</span></span>
+                            <span class="lmc-code-row"><b>19</b><span class="lmc-code-label">MULT</span><span class="lmc-code-instruction">DAT</span></span>
+                            <span class="lmc-code-row"><b>20</b><span class="lmc-code-label">PROD</span><span class="lmc-code-instruction">DAT</span></span>
+                            <span class="lmc-code-row"><b>21</b><span class="lmc-code-label">ONE</span><span class="lmc-code-instruction">DAT 1</span></span>
+                            <span class="lmc-code-row"><b>22</b><span class="lmc-code-label">ZERO</span><span class="lmc-code-instruction">DAT 0</span></span>
+                        </code>
+                    </div>
+                    <div class="lmc-example-content">
+                        <p class="lmc-example-type">Example 03</p>
+                        <h3>Multiply Two Numbers</h3>
+                        <p>Multiplies two inputs using repeated addition and outputs the result.</p>
+                        <button type="button" class="lmc-copy-button" data-copy-target="example-three-code" aria-live="polite">Copy code</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="lmc-section lmc-bottom-grid" aria-label="Technology and source">
+            <article>
+                <p class="lmc-eyebrow">Technology</p>
+                <h2>Built with the web platform</h2>
+                <p>Developed with vanilla HTML, CSS, and JavaScript to keep the processor model readable and accessible without a framework.</p>
+                <div class="lmc-tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+            </article>
+            <article class="lmc-source-card">
+                <p class="lmc-eyebrow">Source code</p>
+                <h2>Inspect the implementation</h2>
+                <p>Explore the lexer, instruction generator, assembler, processor, documentation, and project history.</p>
+                <a class="lmc-secondary-action" href="https://github.com/christiangeorgiou17/Little-Man-Computer" target="_blank" rel="noopener noreferrer">View Repository</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Christian Georgiou. Little-Man-Computer.</p>
+            <a href="/index.html#contact">Work Inquiries</a>
+        </div>
+    </footer>
+
+</body>
+</html>
