@@ -36,7 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const contactForm = document.getElementById('google-form');
     let submissionCheck = false;
 
-    contactForm.addEventListener('submit', () => {
+    contactForm.addEventListener('submit', (event) => {
+        const honeypot = contactForm.querySelector('input[name="contact-website"]');
+        if (honeypot && honeypot.value.trim() !== '') {
+            event.preventDefault();
+            return;
+        }
+
         submissionCheck = true;
     });
 

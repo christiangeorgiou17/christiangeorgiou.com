@@ -874,6 +874,14 @@ section h2 {
     gap: 0.5rem;
 }
 
+.form-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 .form-group label {
     font-size: 0.9rem;
     font-weight: 600;

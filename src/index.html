@@ -323,6 +323,11 @@
                         <textarea id="form-message" name="entry.220877075" rows="5" placeholder="The content of your message..." required></textarea>
                     </div>
 
+                    <div class="form-honeypot" aria-hidden="true">
+                        <label for="form-website">Leave this field empty</label>
+                        <input type="text" id="form-website" name="contact-website" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="form-btn-container">
                         <button type="submit" class="btn btn-primary form-submit-btn">Send Message</button>
                         <button type="reset" class="btn btn-primary form-clear-btn">Clear form</button>
