@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    document.getElementById("my-age").textContent = calculateAge()
+    document.getElementById("my-age").textContent = calculateAge() + "-year-old"
 
 
     // Form submission feedback mechanism
@@ -140,33 +140,6 @@ document.querySelectorAll("details").forEach((details) => {
         }
     });
 });
-
-
-
-
-
-// document.getElementById("google-form").addEventListener("submit", function(e) {
-//     e.preventDefault();
-
-//     const formData = new FormData(this);
-//     const urlEncodedData = new URLSearchParams(formData).toString();
-
-//     fetch(this.ariaDescription, {
-//         method: "POST",
-//         body: urlEncodedData,
-//         mode: "no-cors",
-//         headers: {
-//             "Content-Type": "application/x-www-form-urlencoded"
-//         }
-//     })
-//     .then(() => {
-//         alert("Thank you!");
-//         this.reset();
-//     })
-//     .catch((error) => {
-//         console.error("Error submitting form:", error)
-//     })
-// })
 
 
 
